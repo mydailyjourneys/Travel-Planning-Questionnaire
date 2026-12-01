@@ -1382,8 +1382,8 @@
     var d=document.documentElement,b=document.querySelector('.q-theme');
     if(b)b.addEventListener('click',function(){var n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('mdj-surface',n)}catch(e){}});
     var bar=document.querySelector('.q-prog i'),secs=[].slice.call(document.querySelectorAll('.form-section'));
-    function prog(){var y=window.scrollY+window.innerHeight*0.45,k=0;secs.forEach(function(s,i){if(s.offsetTop<y)k=i+1});if(bar)bar.style.width=(k/secs.length*100)+'%'}
-    addEventListener('scroll',prog,{passive:true});prog();
+    function prog(){var y=window.innerHeight*0.45,k=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)k=i+1});if(bar)bar.style.width=(k/secs.length*100)+'%'}
+    addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);addEventListener('load',prog);setTimeout(prog,600);prog();
   })();
   </script>
 </body>
