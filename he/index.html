@@ -602,7 +602,7 @@
         }
         const diffMs = end.getTime() - start.getTime();
         const days = Math.round(diffMs / (1000 * 60 * 60 * 24)) + 1;
-        tripLengthInput.value = days + ' יום' + (days > 1 ? 'ים' : '');
+        tripLengthInput.value = days === 1 ? 'יום אחד' : days + ' ימים';
       }
 
       departureInput.addEventListener('change', updateTripLength);
@@ -849,7 +849,7 @@
 
         // Disable submit button
         submitBtn.disabled = true;
-        submitBtn.textContent = 'שולח...';
+        submitBtn.textContent = 'שולחים...';
 
         // Get form data
         const formData = new FormData(form);
@@ -895,7 +895,7 @@
         } finally {
           // Re-enable submit button
           submitBtn.disabled = false;
-          submitBtn.textContent = "שלח/י את הפרטים";
+          submitBtn.textContent = formMessage.classList.contains('success') ? 'נשלח' : 'שליחת הטופס';
         }
       });
     });

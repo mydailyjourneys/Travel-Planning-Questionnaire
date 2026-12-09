@@ -879,7 +879,7 @@
         } finally {
           // Re-enable submit button
           submitBtn.disabled = false;
-          submitBtn.textContent = "Send My Details";
+          submitBtn.textContent = formMessage.classList.contains('success') ? 'Sent' : 'Submit your answers';
         }
       });
     });
