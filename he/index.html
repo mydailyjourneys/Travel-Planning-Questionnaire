@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <script>(function(){try{var d=document.documentElement,t=null,m=location.search.match(/[?&]theme=(light|dark|auto)/);try{t=localStorage.getItem("mdj-theme")||sessionStorage.getItem("mdj-theme")}catch(e){}if(m){t=m[1]==="auto"?null:m[1];try{t?localStorage.setItem("mdj-theme",t):localStorage.removeItem("mdj-theme");sessionStorage.removeItem("mdj-theme")}catch(e){}}var q=matchMedia("(prefers-color-scheme: light)");function a(){var l=t==="light"||(t!=="dark"&&q.matches);d.classList.toggle("t-light",l);d.style.colorScheme=l?"light":"dark"}a();if(t!=="light"&&t!=="dark"&&q.addEventListener)q.addEventListener("change",a)}catch(e){}})();</script>
-  <link rel="stylesheet" href="/site.css?v=q1209">
+  <link rel="stylesheet" href="/site.css?v=q1228">
 
 <script src="https://planning.mydailyjourneys.com/landing/mdj-track.js?v=1" defer></script>
 </head>
@@ -58,69 +58,15 @@
         תודה שמילאתם את הטופס. כרגע הנתונים נשמרים רק בדף הזה. תוכלו לחבר את הטופס למערכת או לאוטומציה משלכם ולשלוח אותם אליכם.
       </div>
 
-      <!-- חלק 1: פרטים בסיסיים -->
+      <!-- step 1: the trip in short, name and phone; saved when moving on -->
+      <div id="step-1">
+        <div class="step-head">
+          <p class="step-count">שלב 1 מתוך 2</p>
+          <p class="step-lead">קודם כמה פרטים בסיסיים.</p>
+        </div>
       <section class="form-section" id="part-1">
-        <h2>חלק 1: פרטים בסיסיים</h2>
-        <p class="section-subtitle">פרטי קשר והבנה ראשונית של סוג השירות.</p>
-
-        <div class="form-group">
-          <label>שם<span class="required">*</span></label>
-          <div class="form-row">
-            <div class="half">
-              <label for="first-name" style="font-weight:400; font-size:0.9em;">שם פרטי<span class="required">*</span></label>
-              <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
-            </div>
-            <div class="half">
-              <label for="last-name" style="font-weight:400; font-size:0.9em;">שם משפחה<span class="required">*</span></label>
-              <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="email">כתובת מייל<span class="required">*</span></label>
-          <input type="email" id="email" name="email" class="ltr-input" autocomplete="email" required>
-        </div>
-
-        <div class="form-group">
-          <label for="phone">טלפון (רצוי וואטסאפ)<span class="required">*</span></label>
-          <input type="tel" id="phone" name="phone" class="ltr-input" autocomplete="tel" required>
-          <p class="helper-text">אשתמש במספר הזה רק לתקשורת לגבי הטיול.</p>
-        </div>
-
-        <div class="form-group">
-          <label for="country">מאיפה אתם?<span class="required">*</span></label>
-          <input type="text" id="country" name="country" placeholder="עיר, מדינה" autocomplete="country-name" required>
-          <p class="helper-text">המידע הזה עוזר לי להבין את סגנון הנסיעה שלכם ונקודת המוצא.</p>
-        </div>
-
-        <div class="form-group">
-          <label>איזה שירות מעניין אתכם?<span class="required">*</span></label>
-          <div class="radio-group">
-            <label>
-              <input type="radio" name="service_type" value="full_custom" required>
-              תכנון טיול מלא מההתחלה, כולל ביצוע ההזמנות וליווי לאורך הטיול
-            </label>
-            <label>
-              <input type="radio" name="service_type" value="execute_existing">
-              כבר יש לנו מסלול: ביצוע ההזמנות מול ספקים מקומיים אמינים, עם הליווי של מאיה
-            </label>
-            <label>
-              <input type="radio" name="service_type" value="itinerary_review">
-              ליווי ובדיקת מסלול קיים (כבר בנינו מסלול ורוצים ליטוש)
-            </label>
-            <label>
-              <input type="radio" name="service_type" value="not_sure">
-              עוד לא בטוחים - צריכים עזרה להבין מה מתאים לנו
-            </label>
-          </div>
-        </div>
-      </section>
-
-      <!-- חלק 2: הטיול -->
-      <section class="form-section" id="part-2">
-        <h2>חלק 2: הטיול</h2>
-        <p class="section-subtitle">פרטים טכניים בסיסיים על היעד והתאריכים.</p>
+        <h2>חלק 1: הטיול בקצרה</h2>
+        <p class="section-subtitle">לאן, מתי, מי נוסעים, ואיך לחזור אליכם.</p>
 
         <div class="form-group">
           <label for="destination">לאן אתם מתכננים לנסוע?<span class="required">*</span></label>
@@ -176,6 +122,75 @@
           <div class="form-group" style="margin-top:10px; margin-bottom:0;">
             <label for="children-ages" style="font-weight:400; font-size:0.9em;">גילאי הילדים (אם רלוונטי)</label>
             <input type="text" id="children-ages" name="children_ages" placeholder="לדוגמה: 4 ו 9">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>שם<span class="required">*</span></label>
+          <div class="form-row">
+            <div class="half">
+              <label for="first-name" style="font-weight:400; font-size:0.9em;">שם פרטי<span class="required">*</span></label>
+              <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+            </div>
+            <div class="half">
+              <label for="last-name" style="font-weight:400; font-size:0.9em;">שם משפחה<span class="required">*</span></label>
+              <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">טלפון (רצוי וואטסאפ)<span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" class="ltr-input" autocomplete="tel" required>
+          <p class="helper-text">אשתמש במספר הזה רק לתקשורת לגבי הטיול.</p>
+        </div>
+      </section>
+      <div class="submit-row">
+        <button type="button" class="cta-button" id="nextBtn">המשך לשלב 2</button>
+        <p class="step-note">בלחיצה על "המשך לשלב 2" הפרטים שמילאתם נשמרים אצלי, כדי שאוכל לחזור אליכם לגבי הטיול. <a class="email-link" href="https://www.mydailyjourneys.com/he/privacy-policy-1" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
+      </div>
+      </div>
+
+      <div id="step-2" hidden>
+        <div class="step-head">
+          <p class="step-count">שלב 2 מתוך 2</p>
+          <p class="step-lead">עוד כמה שאלות, ומהתשובות אני בונה לכם את המסלול.</p>
+          <button type="button" class="step-back" id="backBtn">חזרה לשלב 1</button>
+        </div>
+      <section class="form-section" id="part-2">
+        <h2>חלק 2: עוד עליכם ועל הטיול</h2>
+        <p class="section-subtitle">איך יוצרים קשר, איזה שירות מתאים לכם, ופרטים טכניים.</p>
+
+        <div class="form-group">
+          <label for="email">כתובת מייל<span class="required">*</span></label>
+          <input type="email" id="email" name="email" class="ltr-input" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="country">מאיפה אתם?<span class="required">*</span></label>
+          <input type="text" id="country" name="country" placeholder="עיר, מדינה" autocomplete="country-name" required>
+          <p class="helper-text">המידע הזה עוזר לי להבין את סגנון הנסיעה שלכם ונקודת המוצא.</p>
+        </div>
+
+        <div class="form-group">
+          <label>איזה שירות מעניין אתכם?<span class="required">*</span></label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="service_type" value="full_custom" required>
+              תכנון טיול מלא מההתחלה, כולל ביצוע ההזמנות וליווי לאורך הטיול
+            </label>
+            <label>
+              <input type="radio" name="service_type" value="execute_existing">
+              כבר יש לנו מסלול: ביצוע ההזמנות מול ספקים מקומיים אמינים, עם הליווי של מאיה
+            </label>
+            <label>
+              <input type="radio" name="service_type" value="itinerary_review">
+              ליווי ובדיקת מסלול קיים (כבר בנינו מסלול ורוצים ליטוש)
+            </label>
+            <label>
+              <input type="radio" name="service_type" value="not_sure">
+              עוד לא בטוחים - צריכים עזרה להבין מה מתאים לנו
+            </label>
           </div>
         </div>
 
@@ -521,6 +536,7 @@
           <a class="email-link" href="mailto:hey@mydailyjourneys.com">hey@mydailyjourneys.com</a>
         </p>
       </div>
+      </div>
     </form>
 
   </div>
@@ -682,6 +698,95 @@
         return true;
       }
 
+      // Two steps (Maya 28.12.2026). Step 1 is saved as a partial lead when moving on; the server answers with a signed
+      // token, and the full questionnaire sent with it completes the same lead. A failed save never stops the visitor:
+      // without a token the full questionnaire simply opens the lead, as before.
+      const step1 = document.getElementById('step-1');
+      const step2 = document.getElementById('step-2');
+      const RESUME_KEY = 'mdj_q_resume';
+      let resumeToken = '';
+      try { resumeToken = sessionStorage.getItem(RESUME_KEY) || ''; } catch (e) {}
+      let saving = Promise.resolve();
+      let stepCounted = false;
+
+      function setResume(v) {
+        resumeToken = v || '';
+        try { v ? sessionStorage.setItem(RESUME_KEY, v) : sessionStorage.removeItem(RESUME_KEY); } catch (e) {}
+      }
+
+      function addLabels(root, data) {
+        // Human-readable answers next to the codes (radio / checkbox)
+        root.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked').forEach(function (inp) {
+          const lab = inp.closest('label');
+          const txt = lab ? lab.textContent.replace(/\s+/g, ' ').trim() : '';
+          if (!txt) return;
+          const k = inp.name.replace(/\[\]$/, '');
+          data[k + '_label'] = inp.type === 'checkbox' ? ((data[k + '_label'] ? data[k + '_label'] + ' | ' : '') + txt) : txt;
+        });
+      }
+
+      async function savePartial(data) {
+        const ctl = new AbortController();
+        const timer = setTimeout(function () { ctl.abort(); }, 15000);
+        try {
+          if (resumeToken) data.resume = resumeToken;
+          const r = await fetch(LEAD_API_URL, {
+            method: 'POST', keepalive: true, signal: ctl.signal,
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          const j = await r.json();
+          if (r.ok && j.resume) setResume(j.resume);
+        } catch (error) {
+          console.error('Step 1 save failed:', error);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function showStep(n) {
+        step1.hidden = n !== 1;
+        step2.hidden = n !== 2;
+        if (errorSummary) errorSummary.style.display = 'none';
+        const top = (n === 1 ? step1 : step2).getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+        window.dispatchEvent(new Event('scroll'));
+      }
+
+      function goToStep2() {
+        let firstError = null;
+        step1.querySelectorAll('[required]').forEach(function (field) {
+          const ok = field.checkValidity() && !!field.value.trim();
+          field.style.border = ok ? '' : '2px solid #d9534f';
+          if (!ok && !firstError) firstError = field;
+        });
+        if (firstError) {
+          firstError.scrollIntoView({ block: 'center' });
+          firstError.focus();
+          if (firstError.reportValidity) firstError.reportValidity();
+          return;
+        }
+        const data = { partial: true, language: form.elements.language.value, website: form.elements.website.value };
+        step1.querySelectorAll('input[name]').forEach(function (inp) {
+          if (inp.type === 'radio' && !inp.checked) return;
+          data[inp.name] = inp.value;
+        });
+        addLabels(step1, data);
+        data.elapsedMs = Date.now() - FORM_OPENED_AT;
+        saving = saving.then(function () { return savePartial(data); });
+        if (!stepCounted && window.mdjTrack) { stepCounted = true; window.mdjTrack('submit', 'intake-step-1'); }
+        history.pushState({ mdjStep: 2 }, '');
+        showStep(2);
+      }
+
+      document.getElementById('nextBtn').addEventListener('click', goToStep2);
+      document.getElementById('backBtn').addEventListener('click', function () { history.back(); });
+      window.addEventListener('popstate', function (e) { showStep(e.state && e.state.mdjStep === 2 ? 2 : 1); });
+      // Enter in a step 1 field moves on instead of sending the whole form
+      step1.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); goToStep2(); }
+      });
+
       // Upload file directly to Google Drive
       async function uploadToDrive(file) {
         try {
@@ -757,14 +862,9 @@
               }
             }
           }
-          // Human-readable answers next to the codes (radio / checkbox / select)
-          form.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked').forEach(function (inp) {
-            const lab = inp.closest('label');
-            const txt = lab ? lab.textContent.replace(/\s+/g, ' ').trim() : '';
-            if (!txt) return;
-            const k = inp.name.replace(/\[\]$/, '');
-            data[k + '_label'] = inp.type === 'checkbox' ? ((data[k + '_label'] ? data[k + '_label'] + ' | ' : '') + txt) : txt;
-          });
+          addLabels(form, data);
+          await saving; // step 1 may still be on its way
+          if (resumeToken) data.resume = resumeToken;
           data.elapsedMs = Date.now() - FORM_OPENED_AT;
 
           // Send as JSON
@@ -869,6 +969,7 @@
           const success = await submitToMake(formData);
 
           if (success) {
+            setResume('');
             // Show success message
             formMessage.textContent = '🎉 תודה רבה! הפרטים שלך התקבלו בהצלחה. אעבור על המידע ואחזור אליך תוך שבוע עם מסלול ראשוני ומחיר סופי.';
             formMessage.className = 'form-message success';
@@ -908,7 +1009,7 @@
     if(b)b.addEventListener('click',function(){var l=!d.classList.contains('t-light');d.classList.toggle('t-light',l);d.style.colorScheme=l?'light':'dark';try{localStorage.setItem('mdj-theme',l?'light':'dark');sessionStorage.setItem('mdj-theme',l?'light':'dark')}catch(e){}paint()});
     paint();
     var bar=document.querySelector('.q-prog i');
-    function prog(){if(!bar)return;var s=[].filter.call(document.querySelectorAll('.form-section'),function(x){return x.offsetParent!==null}),y=innerHeight*0.45,k=0;s.forEach(function(x,i){if(x.getBoundingClientRect().top<y)k=i+1});bar.style.width=(s.length?k/s.length*100:0)+'%'}
+    function prog(){if(!bar)return;var s=[].filter.call(document.querySelectorAll('.form-section'),function(x){return x.offsetParent!==null}),y=innerHeight*0.45,k=0;s.forEach(function(x,i){if(x.getBoundingClientRect().top<y)k=i+1});var p=s.length?k/s.length:0,two=document.getElementById('step-2');bar.style.width=(two&&!two.hidden?50+p*50:p*50*(innerHeight+scrollY>=d.scrollHeight-4?1:.6))+'%'}
     addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);addEventListener('load',prog);prog();
   })();
   </script>

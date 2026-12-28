@@ -126,6 +126,14 @@ input[type="radio"]:focus-visible,input[type="checkbox"]:focus-visible{outline:n
 .cta-button:hover{background:#C4641C;transform:translateY(-2px)}
 .cta-button:disabled{opacity:.75;cursor:wait;transform:none}
 
+/* two steps */
+.step-head{text-align:center;margin:0 0 18px}
+.step-count{display:inline-block;padding:5px 16px;border:1px solid #DD7627;border-radius:999px;color:var(--acc);font-weight:700;font-size:15px;line-height:1.5}
+.step-lead{margin-top:8px;font-size:16.5px;color:var(--muted)}
+.step-back{min-height:44px;margin-top:4px;padding:8px 14px;border:0;background:none;color:var(--acc);font:600 15.5px 'Heebo','Segoe UI',Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.step-back:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+.step-note{max-width:520px;margin:14px auto 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+
 /* what happens next */
 .next-steps-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,30px) clamp(16px,4vw,28px);margin-top:28px;text-align:center;box-shadow:var(--shadow)}
 .next-steps-box h3{font-size:clamp(20px,2.4vw,24px);font-weight:800;color:var(--text);margin-bottom:12px}
