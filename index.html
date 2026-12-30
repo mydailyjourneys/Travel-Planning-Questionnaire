@@ -85,6 +85,7 @@
               <input type="date" id="return-date" name="return_date" required>
             </div>
           </div>
+          <p class="field-error" id="date-error" role="alert"></p>
           <div class="radio-group" style="margin-top:10px;">
             <label>
               <input type="radio" name="date_flexibility" value="flexible" checked>
@@ -605,8 +606,36 @@
         tripLengthInput.value = days + ' day' + (days > 1 ? 's' : '');
       }
 
-      departureInput.addEventListener('change', updateTripLength);
-      returnInput.addEventListener('change', updateTripLength);
+      // The return date can never be before the departure date (Maya 30.12.2026): leads arrived with a return in the
+      // current month, because the calendar opened there. min moves the calendar to the departure month, and the
+      // custom validity also stops browsers that ignore min in their picker.
+      const dateError = document.getElementById('date-error');
+      const now = new Date();
+      const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      departureInput.min = today;
+
+      function checkDates() {
+        const dep = departureInput.value;
+        const ret = returnInput.value;
+        returnInput.min = dep > today ? dep : today;
+        const depMsg = dep && dep < today ? 'The departure date has already passed. Please check the month and year.' : '';
+        const retMsg = dep && ret && ret < dep ? 'The return date is before the departure date. Please check the month and year.' : '';
+        departureInput.setCustomValidity(depMsg);
+        returnInput.setCustomValidity(retMsg);
+        if (!depMsg) departureInput.style.border = '';
+        // while a year is being typed the value passes through 0002, 0020, 0202: blocked, but no message yet
+        const msg = (dep >= '1000' && depMsg) || (ret >= '1000' && retMsg) || '';
+        returnInput.style.border = msg && retMsg ? '2px solid #d9534f' : '';
+        dateError.textContent = msg;
+        dateError.style.display = msg ? 'block' : 'none';
+        updateTripLength();
+      }
+
+      ['input', 'change'].forEach(function (ev) {
+        departureInput.addEventListener(ev, checkDates);
+        returnInput.addEventListener(ev, checkDates);
+      });
+      checkDates();
 
       // Special occasion visibility
       const occasionRadios = document.querySelectorAll('input[name="special_occasion"]');
